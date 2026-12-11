@@ -54,7 +54,7 @@
   .record > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
   .record > div:last-child { border-bottom: 1px solid var(--line); }
   .record dt { color: var(--muted); font-size: 16px; padding-top: 2px; }
-  .record dd { margin: 0; font-weight: 600; }
+  .record dd { margin: 0; }
   .bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: .09; }
   @media (prefers-color-scheme: dark) { .bg { opacity: .14; } }
   .contact { list-style: none; margin: 0; padding: 0; font-size: 17px; }
@@ -70,11 +70,11 @@
   /* The check: TOLAR's idea, small enough to try */
   .check { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0 28px; }
   .check-head { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); }
-  .check-head p { margin: 0; font-weight: 600; }
+  .check-head p { margin: 0; }
   .check-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .pane { padding: 20px 22px 24px; }
   .pane + .pane { border-left: 1px solid var(--line); }
-  .pane h3 { font: 600 15px/1.3 var(--text); color: var(--muted); margin: 0 0 12px; }
+  .pane h3 { font: 400 15px/1.3 var(--text); color: var(--muted); margin: 0 0 12px; }
   pre { margin: 0; font: 400 15px/1.7 var(--code); overflow-x: auto; }
   .ln { display: block; padding: 0 10px; border-radius: 4px; white-space: pre; transition: background-color .25s ease; }
   .ln.plus { color: var(--add); }
@@ -82,12 +82,12 @@
   .claims { list-style: none; margin: 0; padding: 0; }
   .claim { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; transition: border-color .25s ease, background-color .25s ease; }
   .claim q { quotes: "\201C" "\201D"; }
-  .verdict { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; min-height: 1.5em; }
+  .verdict { display: block; margin-top: 6px; font-size: 15px; min-height: 1.5em; }
   .claim[data-state="found"] { border-color: var(--add); background: var(--add-tint); }
   .claim[data-state="found"] .verdict { color: var(--add); }
   .claim[data-state="missing"] { border-color: var(--del); background: var(--del-tint); }
   .claim[data-state="missing"] .verdict { color: var(--del); }
-  .tally { margin: 14px 0 0; font-weight: 600; min-height: 1.55em; }
+  .tally { margin: 14px 0 0; min-height: 1.55em; }
   button {
     font: 600 16px/1 var(--text); color: var(--page); background: var(--ink);
     border: 0; border-radius: 999px; padding: 12px 20px; cursor: pointer;
@@ -103,7 +103,6 @@
   .facts { margin: 0 0 1.2em; padding-left: 1.1em; }
   .facts li { margin-bottom: .5em; padding-left: .2em; }
   .facts b { font-weight: 800; }
-  .soon { color: var(--muted); }
 
   /* Other work as a plain list */
   .work { margin: 0; }
@@ -168,20 +167,20 @@
   <section class="part" id="tolar" aria-labelledby="tolar-h">
     <h2 id="tolar-h">TOLAR<small>Honours thesis<br>Monash University, 2025<br>Co-authored paper, team of 3</small></h2>
     <div>
-      <p class="prose">When a language model fixes a bug, it usually explains what it changed. TOLAR, my honours research at Monash, tests whether those explanations are true. Here’s the idea on a tiny example.</p>
+      <p class="prose">When a language model fixes a bug, it usually explains what it changed. TOLAR, my honours research at Monash, tests whether those explanations are true. The example below runs the same check on a two-line patch.</p>
 
       <div class="check">
         <div class="check-head">
-          <p>Does the explanation match the patch?</p>
+          <p>Explanation check</p>
           <button type="button" id="run" aria-controls="claims">Check the explanation</button>
         </div>
         <div class="check-body">
           <div class="pane">
-            <h3>The patch</h3>
+            <h3>Patch</h3>
 <pre aria-label="Code diff"><code><span class="ln" data-line="1"> def average(scores):</span><span class="ln plus" data-line="2">+    if not scores:</span><span class="ln plus" data-line="3">+        return 0.0</span><span class="ln" data-line="4">     return sum(scores) / len(scores)</span></code></pre>
           </div>
           <div class="pane">
-            <h3>What the model said it did</h3>
+            <h3>Model’s explanation</h3>
             <ul class="claims" id="claims">
               <li class="claim" data-lines="2,3" data-verdict="found" tabindex="0">
                 <q>Returns 0.0 for an empty list, so it no longer divides by zero.</q>
@@ -200,7 +199,7 @@
       <div class="prose">
         <p>TOLAR did this at scale on real bug fixes from the BugsInPy dataset. It compared each explanation with the code change using AST differencing and sentence embeddings, then ran static analysis (Semgrep, Bandit, Pylint) and complexity checks on every patch.</p>
         <p>Across GPT-4, DeepSeek and CodeLlama, only about 70–74% of explanations lined up with the patches they described. I co-designed and built it with two teammates, and we wrote it up as a paper.</p>
-        <p class="aside">The example above is made up to show the idea. The figures are from our benchmark.</p>
+        <p class="aside">Illustrative example. Figures from the TOLAR benchmark (BugsInPy; GPT-4, DeepSeek, CodeLlama).</p>
       </div>
     </div>
   </section>
@@ -211,7 +210,7 @@
       <p class="prose">A symptom checker for web and Android that helps adults work out how urgently to get care. A deterministic engine built on open clinical datasets ranks possible conditions and runs safety rules on every message. The language model only turns people’s words into symptoms and explains results from NIH text, so it can never set or lower the urgency.</p>
 
       <div class="shots">
-        <figure><img src="docai-check.jpg" alt="DocAI check screen with a body map for marking where it hurts" loading="lazy" width="540" height="1200"><figcaption>Describe it</figcaption></figure>
+        <figure><img src="docai-check.jpg" alt="DocAI check screen with a body map for marking where it hurts" loading="lazy" width="540" height="1200"><figcaption>Symptom entry</figcaption></figure>
         <figure><img src="docai-questions.jpg" alt="DocAI asking follow-up questions chosen by information gain" loading="lazy" width="540" height="1200"><figcaption>Follow-up questions</figcaption></figure>
         <figure><img src="docai-case.jpg" alt="DocAI case board showing the suggested care level on an urgency gauge" loading="lazy" width="540" height="1200"><figcaption>Case board</figcaption></figure>
       </div>
@@ -225,7 +224,7 @@
       <div class="prose">
         <p>Built with TypeScript, Expo and React Native, Hono, PostgreSQL and Gemini. I picked the model with a 56-case extraction evaluation, and the app still works with no model at all.</p>
         <p>I rebuilt it in October 2026 with Claude Code as AI-assisted engineering. I made the product and technical decisions, planned the milestones, tested every build and reviewed every pull request.</p>
-        <p class="aside">DocAI is a portfolio project. It isn’t a registered medical device and hasn’t launched publicly, and the accuracy figures come from synthetic patients. The code is private, and I’m happy to walk you through it. <span class="soon">A live demo is coming in January 2027.</span></p>
+        <p class="aside">Portfolio project. Not a registered medical device. Not publicly launched. Accuracy measured on synthetic patients (DDXPlus). Source code private; walkthrough on request. Live demo planned for January 2027.</p>
       </div>
     </div>
   </section>
@@ -278,7 +277,7 @@
   function mark(c) {
     var v = c.dataset.verdict;
     c.setAttribute('data-state', v);
-    c.querySelector('.verdict').textContent = v === 'found' ? 'Found in lines 2 and 3' : 'Nothing in the patch does this';
+    c.querySelector('.verdict').textContent = v === 'found' ? 'Supported by lines 2–3' : 'Not in the patch';
     if (v === 'found') light(c.dataset.lines.split(','));
   }
   run.addEventListener('click', function () {
@@ -288,7 +287,7 @@
     claims.forEach(function (c, i) { timers.push(setTimeout(function () { mark(c); }, step * (i + 1))); });
     timers.push(setTimeout(function () {
       light(['2', '3']);
-      tally.textContent = '1 of 2 claims is backed by the code.';
+      tally.textContent = '1 of 2 claims supported by the patch.';
     }, step * (claims.length + 1)));
   });
   claims.forEach(function (c) {
