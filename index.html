@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Umair Bin Mohammad, software engineer</title>
-<meta name="description" content="Software engineer (Monash, First Class Honours). I build software that checks AI output before people rely on it: DocAI, a symptom checker, and TOLAR, my honours research on LLM program repair.">
+<meta name="description" content="Umair Bin Mohammad. Software engineer. Bachelor of Software Engineering (Honours), First Class, Monash University, Melbourne, Australia. Honours research on LLM program repair. In Dhaka until February 2027.">
 <meta property="og:title" content="Umair Bin Mohammad, software engineer">
 <meta property="og:description" content="I build software that checks AI output before people rely on it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,8 @@
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--page); color: var(--ink); font: 400 18px/1.55 var(--text); }
+  html { background: var(--page); }
+  body { margin: 0; background: transparent; color: var(--ink); font: 400 18px/1.55 var(--text); }
   a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 3px; }
@@ -47,17 +48,23 @@
     letter-spacing: -.035em; margin: 0 0 36px;
   }
   .hero h1 span { display: block; }
-  .hero-body { display: grid; grid-template-columns: minmax(0, 34em) minmax(0, 1fr); gap: 48px; align-items: end; }
-  .hero .intro { font-size: 22px; line-height: 1.45; margin: 0; }
+  .hero-body { display: grid; grid-template-columns: minmax(0, 46em) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .hero .intro { font-size: 24px; line-height: 1.4; margin: 0 0 36px; max-width: 30em; }
+  .record { margin: 0; }
+  .record > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .record > div:last-child { border-bottom: 1px solid var(--line); }
+  .record dt { color: var(--muted); font-size: 16px; padding-top: 2px; }
+  .record dd { margin: 0; font-weight: 600; }
+  .bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: .09; }
+  @media (prefers-color-scheme: dark) { .bg { opacity: .14; } }
   .contact { list-style: none; margin: 0; padding: 0; font-size: 17px; }
   .contact li { padding: 6px 0; border-top: 1px solid var(--line); }
   .contact li:last-child { border-bottom: 1px solid var(--line); }
-  .now { margin-top: 32px; max-width: 40em; color: var(--muted); font-size: 16px; }
 
   /* Sections: heading in a side column on wide screens */
   .part { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 64px 0; border-top: 1px solid var(--line); }
   .part > h2 { font: 800 26px/1.15 var(--text); letter-spacing: -.01em; margin: 0; }
-  .part > h2 small { display: block; font-weight: 400; font-size: 16px; letter-spacing: 0; color: var(--muted); margin-top: 6px; }
+  .part > h2 small { display: block; font-weight: 400; font-size: 15px; line-height: 1.5; letter-spacing: 0; color: var(--muted); margin-top: 8px; }
   .prose { max-width: 38em; }
 
   /* The check: TOLAR's idea, small enough to try */
@@ -103,7 +110,7 @@
   .work > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
   .work > div:first-child { border-top: 0; padding-top: 0; }
   .work dt { font-weight: 800; font-size: 20px; line-height: 1.25; }
-  .work dt span { display: block; font-weight: 400; font-size: 15px; color: var(--muted); margin-top: 4px; }
+  .work dt span { display: block; font-weight: 400; font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
   .work dd { margin: 0; max-width: 38em; }
 
   footer { padding: 0 0 96px; }
@@ -122,6 +129,7 @@
     body { font-size: 17px; }
     .wrap { padding: 0 20px; }
     .hero .intro { font-size: 20px; }
+    .record > div { grid-template-columns: 1fr; gap: 2px; }
     .shots { gap: 10px; }
     pre { font-size: 13.5px; }
   }
@@ -132,27 +140,35 @@
 </head>
 <body>
 
+<canvas class="bg" id="bg" aria-hidden="true"></canvas>
+
 <header class="hero">
   <div class="wrap">
     <h1><span>Umair</span><span>Bin Mohammad</span></h1>
+    <p class="intro">Software engineer. I build software that checks AI output before people rely on it.</p>
     <div class="hero-body">
-      <p class="intro">I build software that checks AI output before people rely on it. I studied Software Engineering at Monash and graduated with First Class Honours in 2025.</p>
+      <dl class="record">
+        <div><dt>Degree</dt><dd>Bachelor of Software Engineering (Honours), First Class Honours</dd></div>
+        <div><dt>University</dt><dd>Monash University, Melbourne, Australia, 2022–2025</dd></div>
+        <div><dt>Scholarship</dt><dd>Engineering International Undergraduate Excellence Scholarship</dd></div>
+        <div><dt>Honours research</dt><dd>TOLAR: tests whether a language model’s explanation of a bug fix matches the code it changed. Co-authored paper, 2025.</dd></div>
+        <div><dt>Location</dt><dd>Dhaka until February 2027. Available for contract work.</dd></div>
+      </dl>
       <ul class="contact" aria-label="Contact">
         <li><a href="mailto:umairbin.02@gmail.com">umairbin.02@gmail.com</a></li>
         <li><a href="https://linkedin.com/in/umair-bin-mohammad">LinkedIn</a></li>
         <li><a href="https://github.com/umairBinMohammad">GitHub</a></li>
       </ul>
     </div>
-    <p class="now">Right now I’m in Dhaka until February 2027 and open to short contracts there. I’m also looking for junior software engineering roles in Australia, where I have full work rights until January 2028.</p>
   </div>
 </header>
 
 <main class="wrap">
 
   <section class="part" id="tolar" aria-labelledby="tolar-h">
-    <h2 id="tolar-h">TOLAR<small>Honours research, 2025</small></h2>
+    <h2 id="tolar-h">TOLAR<small>Honours thesis<br>Monash University, 2025<br>Co-authored paper, team of 3</small></h2>
     <div>
-      <p class="prose">When a language model fixes a bug, it usually explains what it changed. My honours team built TOLAR to test whether those explanations are true. Here’s the idea on a tiny example.</p>
+      <p class="prose">When a language model fixes a bug, it usually explains what it changed. TOLAR, my honours research at Monash, tests whether those explanations are true. Here’s the idea on a tiny example.</p>
 
       <div class="check">
         <div class="check-head">
@@ -190,7 +206,7 @@
   </section>
 
   <section class="part" id="docai" aria-labelledby="docai-h">
-    <h2 id="docai-h">DocAI<small>My own project, Aug 2025 to now</small></h2>
+    <h2 id="docai-h">DocAI<small>Independent project<br>August 2025 to present<br>Web and Android</small></h2>
     <div>
       <p class="prose">A symptom checker for web and Android that helps adults work out how urgently to get care. A deterministic engine built on open clinical datasets ranks possible conditions and runs safety rules on every message. The language model only turns people’s words into symptoms and explains results from NIH text, so it can never set or lower the urgency.</p>
 
@@ -218,15 +234,15 @@
     <h2 id="more-h">Other work</h2>
     <dl class="work">
       <div>
-        <dt>HealthTrack<span>Monash final-year industry project, 2025</span></dt>
+        <dt>HealthTrack<span>Industry project, Monash University<br>February to November 2025</span></dt>
         <dd>A health-monitoring platform for wearables. I designed the PostgreSQL schema for telemetry and health screenings, and built C#/.NET services that compare each person’s vitals with their own baseline and raise tiered alerts across six signal types.</dd>
       </div>
       <div>
-        <dt>Onboarder<span>Monash student team project, 2024</span></dt>
+        <dt>Onboarder<span>Student team project, Monash University<br>February to November 2024</span></dt>
         <dd>A recruitment platform for the Monash Connected Autonomous Vehicles team, with automated interview scheduling and feedback. React frontend, AWS Lambda and Supabase backend, and CI/CD on AWS CodePipeline.</dd>
       </div>
       <div>
-        <dt>BIRDTAG<span>Cloud computing project, 2025</span></dt>
+        <dt>BIRDTAG<span>Serverless AWS system<br>2025</span></dt>
         <dd>A serverless media-tagging system on Lambda, API Gateway, DynamoDB and S3, with a REST API for searching tagged images and video by species, reverse lookups and similarity search.</dd>
       </div>
     </dl>
@@ -236,7 +252,7 @@
 
 <footer>
   <div class="wrap"><div class="foot">
-    <p>If you’d like to talk about a role or a short contract, email me at <a href="mailto:umairbin.02@gmail.com">umairbin.02@gmail.com</a>.</p>
+    <p>For contract work in Dhaka until February 2027, email <a href="mailto:umairbin.02@gmail.com">umairbin.02@gmail.com</a>.</p>
     <p class="aside"><a href="https://linkedin.com/in/umair-bin-mohammad">LinkedIn</a> &nbsp; <a href="https://github.com/umairBinMohammad">GitHub</a></p>
   </div></div>
 </footer>
@@ -281,6 +297,63 @@
     c.addEventListener('mouseenter', show); c.addEventListener('focus', show);
     c.addEventListener('mouseleave', back); c.addEventListener('blur', back);
   });
+})();
+</script>
+<script>
+(function () {
+  // Slowly morphing Julia set, drawn faintly behind the page.
+  var cv = document.getElementById('bg');
+  var gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
+  if (!gl) return;
+  var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs = [
+    'precision mediump float;',
+    'uniform vec2 r;uniform float t;uniform vec3 k;',
+    'void main(){',
+    '  vec2 uv=(gl_FragCoord.xy-vec2(.68,.55)*r)/min(r.x,r.y)*2.4;',
+    '  float a=t*.21;uv=mat2(cos(a),-sin(a),sin(a),cos(a))*uv;',
+    '  vec2 c=.7885*vec2(cos(t),sin(t));',
+    '  vec2 z=uv;float n=0.;',
+    '  for(int i=0;i<90;i++){z=vec2(z.x*z.x-z.y*z.y,2.*z.x*z.y)+c;if(dot(z,z)>64.)break;n+=1.;}',
+    '  float s=n<90.?n-log2(log2(dot(z,z)))+4.:90.;',
+    '  float v=smoothstep(.0,1.,pow(s/90.,.55));',
+    '  gl_FragColor=vec4(k*v,v);',
+    '}'
+  ].join('\n');
+  function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+  var pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uK = gl.getUniformLocation(pr, 'k');
+  var dark = window.matchMedia('(prefers-color-scheme: dark)');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function colour() { return dark.matches ? [0.62, 0.72, 0.86] : [0.09, 0.16, 0.30]; }
+  function size() {
+    var s = 0.5; // half resolution: cheaper, and the softness suits a background
+    cv.width = Math.max(1, Math.round(innerWidth * s)); cv.height = Math.max(1, Math.round(innerHeight * s));
+    gl.viewport(0, 0, cv.width, cv.height);
+  }
+  var start = performance.now(), last = 0, base = 2.1;
+  function draw(now) {
+    var t = base + (still.matches ? 0 : (now - start) / 1000 * 0.012);
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t);
+    var k = colour(); gl.uniform3f(uK, k[0], k[1], k[2]);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  function loop(now) {
+    if (!document.hidden && now - last > 1000 / 24) { last = now; draw(now); }
+    if (!still.matches) requestAnimationFrame(loop);
+  }
+  size(); draw(performance.now());
+  addEventListener('resize', function () { size(); draw(performance.now()); });
+  dark.addEventListener && dark.addEventListener('change', function () { draw(performance.now()); });
+  if (!still.matches) requestAnimationFrame(loop);
 })();
 </script>
 </body>
